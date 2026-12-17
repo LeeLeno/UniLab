@@ -165,6 +165,8 @@ Use `uv run train` for training, `uv run eval` for checkpoint playback, and `uv 
 
 More training commands, script-level entrypoints, algorithm matrix, resume flow, and W&B details are in the [Training Guide](https://unilabsim.github.io/UniLab-doc/en/2-user_guide/1-training/0-index.html).
 
+The [mjlab G1 Rough reproduction](reproductions/mjlab_g1_rough/) includes a pinned training recipe and a three-terrain benchmark for height-scan locomotion.
+
 ## 📚 Documentation
 
 Use the published [UniLab documentation](https://unilabsim.github.io/UniLab-doc/); start at the [English documentation index](https://unilabsim.github.io/UniLab-doc/en/0-index.html). High-signal entrypoints:
