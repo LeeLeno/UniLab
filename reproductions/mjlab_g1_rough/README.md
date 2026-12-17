@@ -67,9 +67,14 @@ robot survives and travels at least 2.4 m along its initial heading.
 
 | Reference checkpoint | Flat | Pyramid slope | Inverted pyramid slope | Total |
 | --- | ---: | ---: | ---: | ---: |
+| Fresh locked environment, all three stages from scratch | 32/32 | 24/32 | 32/32 | **88/96** |
 | Tuned `model_2249.pt` | 32/32 | 20/32 | 32/32 | **84/96** |
 | Repeat of final 500 updates from `model_1750.pt` | 30/32 | 16/32 | 30/32 | **76/96** |
 | Official default `model_29999.pt` | 7/32 | 15/32 | 0/32 | **22/96** |
+
+The from-scratch run completed all three stages and saved `model_2249.pt`.
+All 96 trials survived. Mean forward progress was 2.64 m on flat ground,
+2.49 m on the pyramid slope, and 2.70 m on the inverted slope.
 
 Rerunning the evaluation script on the original tuned and default checkpoints
 gave **83/96** and **21/96**, respectively. These results cover one training
