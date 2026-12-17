@@ -47,6 +47,17 @@ continued past update 1,750 during exploration. This recipe stops that stage
 at its selected checkpoint. Each stage has a separate TensorBoard directory
 under `"$WORK/tuned"`.
 
+To repeat the final 500 updates from an existing fixed-speed stage checkpoint,
+pass that checkpoint to the world-frame stage explicitly.
+
+```bash
+uv run --no-sync python "$REPRO/train.py" "$WORK/world-replay" \
+  --stage world --checkpoint /path/to/model_1750.pt
+CHECKPOINT=$(find "$WORK/world-replay" -name model_2249.pt -type f)
+uv run --no-sync python "$REPRO/evaluate.py" "$CHECKPOINT" \
+  "$WORK/world-replay/evaluation.json"
+```
+
 ## Check slope walking
 
 The benchmark uses 32 trials each on flat terrain, `hf_pyramid_slope` and
@@ -57,14 +68,16 @@ robot survives and travels at least 2.4 m along its initial heading.
 | Reference checkpoint | Flat | Pyramid slope | Inverted pyramid slope | Total |
 | --- | ---: | ---: | ---: | ---: |
 | Tuned `model_2249.pt` | 32/32 | 20/32 | 32/32 | **84/96** |
+| Repeat of final 500 updates from `model_1750.pt` | 30/32 | 16/32 | 30/32 | **76/96** |
 | Official default `model_29999.pt` | 7/32 | 15/32 | 0/32 | **22/96** |
 
-Rerunning the evaluation script on those checkpoints gave **83/96** and
-**21/96**, respectively. These results cover one training seed. The benchmark uses the
-upstream evaluation terminations. The tuned row uses world-frame velocity
-and heading feedback. The default row uses a body-frame velocity command and
-zero commanded yaw rate. The shared score uses distance projected along
-the initial heading, so walking in a circle earns less forward progress.
+Rerunning the evaluation script on the original tuned and default checkpoints
+gave **83/96** and **21/96**, respectively. These results cover one training
+seed. The benchmark uses the upstream evaluation terminations. The tuned runs
+use world-frame velocity and heading feedback. The default run uses a body-frame
+velocity command and zero commanded yaw rate. The shared score uses distance
+projected along the initial heading, so walking in a circle earns less forward
+progress.
 
 ## Recreate the 30,000-update upstream control
 
